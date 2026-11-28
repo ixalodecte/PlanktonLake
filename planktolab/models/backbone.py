@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch
 
 
-model_names = ["resnet34", "efficientnet_b0", "mobilenet_v3", "mobilenet_v3_large"]
+model_names = ["resnet34", "efficientnet_b0", "mobilenet_v3", "mobilenet_v3_large", "convnext_tiny"]
 
 
 def create_model(model_name, num_classes):
