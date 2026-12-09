@@ -89,7 +89,18 @@ def create_model_setting(clean_labels):
                     dmc.NumberInput(label="Batch size", min=1, max=2048, id="batch-size-input", value=64),
                     dmc.NumberInput(label="Max epochs", min=1, id="max-epoch", value=20),
                     dmc.NumberInput(label="Image size", min=8, id="image-size", value=128),
-                ], mt="sm"),
+                    dmc.NumberInput(
+                        label="learning rate",
+                        value=1e-4,
+                        #decimalScale=2,
+                        min=1e-8,
+                        step=0.0005,
+                        #max=1,
+                        #w=250,
+                        mt="md",
+                        id="lr"
+                    )
+                    ], mt="sm"),
                 dmc.Button("Run K-Fold" if clean_labels else "Train",
                            id=f"{prefix}-button", color="blue", mt="md"),
             ],
@@ -419,6 +430,7 @@ def resize_images(n_clicks, input_folder, output_folder, image_size):
     State("max-epoch", "value"),
     State("batch-size-input", "value"),
     State("image-size", "value"),
+    State("lr", "value"),
     prevent_initial_call=True,
     running=[
         (Output("train-settings", "disabled"), True, False),
@@ -429,7 +441,7 @@ def resize_images(n_clicks, input_folder, output_folder, image_size):
     optional=True,
 )
 def train_model(n_clicks, model_name, train_folder, val_folder, test_folder,
-                output_folder, max_epoch, batch_size, image_size):
+                output_folder, max_epoch, batch_size, image_size, lr):
     if not n_clicks:
         raise PreventUpdate
     train_folder = _clean(train_folder)
@@ -439,7 +451,7 @@ def train_model(n_clicks, model_name, train_folder, val_folder, test_folder,
     try:
         # '' -> None, sinon run_train essaierait de lire un dossier "" au lieu de faire un split
         run_train(train_folder, model_name, output_folder, int(max_epoch), int(batch_size),
-                  val_path=_clean(val_folder), test_path=_clean(test_folder), image_size=image_size)
+                  val_path=_clean(val_folder), test_path=_clean(test_folder), image_size=image_size, lr=lr)
     except Exception as e:
         return _error(e)
     return _alert(f"Training finished! Check {output_folder} for results.")

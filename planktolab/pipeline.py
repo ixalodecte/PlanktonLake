@@ -213,7 +213,7 @@ def display_images_transform_n_times(images, labels, classes, transform, number=
         plt.axis("off")
         plt.show()
 
-def run_train(train_path, model_name, output_path, max_epoch, batch_size, val_path=None, test_path=None, val_ratio=0.2, test_ratio=0.2, image_size=128, alpha=1.0):
+def run_train(train_path, model_name, output_path, max_epoch, batch_size, val_path=None, test_path=None, val_ratio=0.2, test_ratio=0.2, image_size=128, alpha=1.0, lr=1e-4):
 
     print("batch_size", batch_size)
 
@@ -287,7 +287,7 @@ def run_train(train_path, model_name, output_path, max_epoch, batch_size, val_pa
         num_classes=num_classes,
         encoder=model, 
         class_names=classes, 
-        lr=1e-4, 
+        lr=lr, 
         max_epoch=max_epoch
     )
 
