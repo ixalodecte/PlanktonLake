@@ -93,6 +93,9 @@ class ImageDataset(Dataset):
     def __getitem__(self, idx):
         if self.colored:
             image = cv2.imread(self.images[idx])
+            if image is None:
+                raise FileNotFoundError(f"Image illisible : {self.images[idx]}")
+
             image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
         else:
             image = cv2.imread(self.images[idx], cv2.IMREAD_GRAYSCALE)
@@ -125,7 +128,7 @@ def images_labels_from_hierarchie(path):
 
     classes = sorted(
         d for d in os.listdir(path)
-        if os.path.isdir(os.path.join(path, d))
+        if os.path.isdir(os.path.join(path, d)) and not d.startswith('.')
     )
     class_to_idx = {cls: i for i, cls in enumerate(classes)}
 
